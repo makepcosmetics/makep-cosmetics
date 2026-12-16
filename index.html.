@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>@makep_cosmetics | Tienda & Cuenta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #F9FCFF;
+      --bg-surface: #FFFFFF;
+      --bg-soft: #EBF5FF;
+      --bg-tint: #DCEEFF;
+      --accent: #5D9CE0;
+      --accent-dark: #3B7EC6;
+      --accent-deep: #245B96;
+      --text-main: #1E3248;
+      --text-muted: #5C748E;
+      --border: #DCEAF8;
+      --success: #2E8B6A;
+      --radius-card: 20px;
+      --radius-pill: 999px;
+      --shadow-soft: 0 8px 24px rgba(59, 126, 198, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .brand-font {
+      font-family: 'Fraunces', serif;
+    }
+
+    .top-marquee {
+      background: linear-gradient(90deg, var(--accent-dark), var(--accent), var(--accent-dark));
+      color: #FFFFFF;
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 8px 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .marquee-track {
+      display: inline-flex;
+      gap: 40px;
+      animation: marqueeScroll 24s linear infinite;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(249, 252, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: var(--accent-deep);
+      cursor: pointer;
+    }
+
+    .brand-logo .logo-main {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 1.45rem;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-logo .logo-sub {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--accent-deep);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      transition: 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-soft);
+      border-color: var(--accent);
+    }
+
+    .badge-count {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      background: var(--accent-deep);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 700;
+      min-width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+    }
+
+    .cart-pill {
+      background: var(--accent-dark);
+      color: #FFFFFF;
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 9px 16px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(59, 126, 198, 0.22);
+      transition: 0.2s ease;
+    }
+
+    .cart-pill:hover {
+      background: var(--accent-deep);
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 6px 0 10px;
+      scrollbar-width: none;
+    }
+
+    .nav-tabs::-webkit-scrollbar { display: none; }
+
+    .nav-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.2s ease;
+    }
+
+    .nav-tab.active, .nav-tab:hover {
+      background: var(--bg-tint);
+      color: var(--accent-deep);
+    }
+
+    .search-box {
+      padding: 12px 0 4px;
+    }
+
+    .search-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 18px 12px 42px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      outline: none;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 15px;
+      color: var(--accent-dark);
+      pointer-events: none;
+    }
+
+    .hero-card {
+      margin-top: 16px;
+      background: linear-gradient(135deg, #E3F1FF 0%, #F2F8FF 100%);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px 22px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .hero-card h1 {
+      font-size: clamp(1.7rem, 4vw, 2.3rem);
+      color: var(--accent-deep);
+      line-height: 1.18;
+      margin-bottom: 10px;
+    }
+
+    .hero-card p {
+      color: var(--text-muted);
+      max-width: 540px;
+      font-size: 0.96rem;
+      margin-bottom: 18px;
+    }
+
+    .btn-primary {
+      background: var(--accent-dark);
+      color: #FFFFFF;
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 11px 22px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-deep);
+    }
+
+    .btn-outline {
+      background: var(--bg-surface);
+      color: var(--accent-deep);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 10px 18px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-soft);
+    }
+
+    .categories-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(72px, 1fr));
+      gap: 12px;
+      margin: 22px 0;
+      text-align: center;
+    }
+
+    .cat-item {
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .cat-circle {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      box-shadow: var(--shadow-soft);
+      transition: 0.2s ease;
+    }
+
+    .cat-item:hover .cat-circle, .cat-item.active .cat-circle {
+      background: var(--bg-tint);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .cat-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin: 26px 0 14px;
+    }
+
+    .section-header h2 {
+      font-size: 1.35rem;
+      color: var(--text-main);
+    }
+
+    .link-action {
+      background: none;
+      border: none;
+      color: var(--accent-dark);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .products-grid {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      }
+    }
+
+    .product-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-soft);
+      transition: 0.2s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .product-img-wrap {
+      position: relative;
+      background: #FFFFFF;
+      border-radius: 14px;
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      border: 1px solid #F0F6FC;
+      overflow: hidden;
+    }
+
+    .product-img-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .fav-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--accent-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .fav-btn.active {
+      background: var(--bg-tint);
+      color: var(--accent-deep);
+    }
+
+    .tag-pill {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      background: var(--bg-soft);
+      color: var(--accent-deep);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+    }
+
+    .product-meta {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--accent-dark);
+      margin-bottom: 3px;
+    }
+
+    .product-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .shades-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .shade-dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,0,0,0.15);
+    }
+
+    .shade-text {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .product-price {
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--accent-deep);
+    }
+
+    .product-stock {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--success);
+      margin-bottom: 10px;
+    }
+
+    .add-btn {
+      width: 100%;
+      background: var(--bg-soft);
+      color: var(--accent-deep);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 8px 12px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .add-btn:hover {
+      background: var(--accent-dark);
+      color: #FFFFFF;
+      border-color: var(--accent-dark);
+    }
+
+    .account-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: var(--shadow-soft);
+      margin-top: 16px;
+    }
+
+    .account-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .avatar-circle {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--bg-tint), var(--accent));
+      color: #FFFFFF;
+      font-family: 'Fraunces', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .info-box {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .info-box h3 {
+      font-size: 1rem;
+      color: var(--accent-deep);
+      margin-bottom: 6px;
+    }
+
+    .info-box p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .help-list {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .help-item {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .help-item:last-child { border-bottom: none; }
+
+    .help-item strong {
+      display: block;
+      color: var(--accent-deep);
+      margin-bottom: 4px;
+    }
+
+    .help-item span {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 40, 62, 0.35);
+      z-index: 60;
+      display: none;
+      justify-content: flex-end;
+    }
+
+    .drawer-backdrop.open { display: flex; }
+
+    .drawer {
+      width: 100%;
+      max-width: 400px;
+      background: var(--bg-page);
+      height: 100%;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+    }
+
+    .cart-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 10px;
+    }
+
+    select, input[type="text"], input[type="email"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      margin-top: 6px;
+    }
+
+    .close-x {
+      background: none;
+      border: none;
+      font-size: 1.3rem;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .wa-float {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: #25D366;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 1.5rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.16);
+      z-index: 50;
+    }
+
+    footer {
+      margin-top: 44px;
+      padding: 28px 0 40px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-marquee">
+    <div class="marquee-track">
+      <span>✦ Aparta con el 50% (hasta 10 días)</span>
+      <span>•</span>
+      <span>Entregas en Metro Línea B y UNITEC Ecatepec</span>
+      <span>•</span>
+      <span>Instagram oficial: @makep_cosmetics</span>
+      <span>•</span>
+      <span>✦ Aparta con el 50% (hasta 10 días)</span>
+      <span>•</span>
+      <span>Entregas en Metro Línea B y UNITEC Ecatepec</span>
+      <span>•</span>
+      <span>Instagram oficial: @makep_cosmetics</span>
+    </div>
+  </div>
+
+  <header>
+    <div class="container">
+      <div class="header-top">
+        <div class="brand-logo" onclick="switchView('inicio')">
+          <span class="logo-main">makep</span>
+          <span class="logo-sub">COSMETICS ✦</span>
+        </div>
+
+        <div class="header-actions">
+          <button class="icon-btn" title="Favoritos" onclick="switchView('cuenta')">
+            ♡
+            <span class="badge-count" id="favCount">0</span>
+          </button>
+          <button class="icon-btn" title="Mi Cuenta" onclick="switchView('cuenta')">
+            👤
+          </button>
+          <button class="cart-pill" onclick="toggleCart(true)">
+            <span>Carrito</span>
+            <span id="cartCount">0</span>
+          </button>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" id="navTabs">
+        <button class="nav-tab active" data-view="inicio" onclick="switchView('inicio')">Inicio</button>
+        <button class="nav-tab" data-view="todo" onclick="switchView('todo')">Todo</button>
+        <button class="nav-tab" data-view="cuenta" onclick="switchView('cuenta')">Mi Cuenta</button>
+        <button class="nav-tab" data-view="novedades" onclick="switchView('novedades')">Novedades</button>
+        <button class="nav-tab" data-view="virales" onclick="switchView('virales')">Virales</button>
+        <button class="nav-tab" data-view="promos" onclick="switchView('promos')">Promos</button>
+        <button class="nav-tab" data-view="ayuda" onclick="switchView('ayuda')">Ayuda y Políticas</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="search-box">
+      <div class="search-input-wrap">
+        <span class="search-icon">🔍</span>
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="Buscar labiales, rubores, polvos, marcas..."
+          oninput="renderCatalog()"
+        />
+      </div>
+    </div>
+
+    <div id="storeView">
+      <section class="hero-card">
+        <h1>Maquillaje cute & glow en azul pastel ✦</h1>
+        <p>
+          Catálogo curado de @makep_cosmetics. Apartados desde el 50% a 10 días y entregas coordinadas en Metro Línea B y Campus UNITEC Ecatepec.
+        </p>
+        <button class="btn-primary" onclick="switchView('todo')">Ver catálogo completo</button>
+      </section>
+
+      <section class="categories-row">
+        <div class="cat-item" data-cat="Rostro" onclick="filterByCategory('Rostro')">
+          <div class="cat-circle">✨</div>
+          <span class="cat-label">Rostro</span>
+        </div>
+        <div class="cat-item" data-cat="Ojos" onclick="filterByCategory('Ojos')">
+          <div class="cat-circle">👁️</div>
+          <span class="cat-label">Ojos</span>
+        </div>
+        <div class="cat-item" data-cat="Labios" onclick="filterByCategory('Labios')">
+          <div class="cat-circle">💋</div>
+          <span class="cat-label">Labios</span>
+        </div>
+        <div class="cat-item" data-cat="Cejas" onclick="filterByCategory('Cejas')">
+          <div class="cat-circle">🪄</div>
+          <span class="cat-label">Cejas</span>
+        </div>
+        <div class="cat-item" data-cat="Skincare" onclick="filterByCategory('Skincare')">
+          <div class="cat-circle">💧</div>
+          <span class="cat-label">Skincare</span>
+        </div>
+      </section>
+
+      <div class="section-header">
+        <h2 id="catalogTitle">Destacados ✦</h2>
+        <button class="link-action" onclick="resetFilters()">Ver todo →</button>
+      </div>
+      <div class="products-grid" id="productsGrid"></div>
+    </div>
+
+    <section id="accountView" style="display: none;">
+      <div class="account-panel">
+        <div class="account-header">
+          <div class="avatar-circle" id="accountInitial">C</div>
+          <div style="flex: 1;">
+            <h2 id="accountNameDisplay">Clienta @makep_cosmetics</h2>
+            <p style="color: var(--text-muted); font-size: 0.9rem;" id="accountHandleDisplay">@clienta_glow • Punto habitual: Metro Olímpica</p>
+          </div>
+          <button class="btn-outline" onclick="toggleCart(true)">Ver carrito / apartado</button>
+        </div>
+
+        <div class="info-grid">
+          <div class="info-box">
+            <h3>Mis Favoritos (<span id="accountFavCount">0</span>)</h3>
+            <p id="accountFavList">Aún no guardas productos con el corazón ♡.</p>
+          </div>
+
+          <div class="info-box">
+            <h3>Mis Apartados y Pedidos</h3>
+            <p>Confirma disponibilidad y punto exacto de entrega por DM en <strong>@makep_cosmetics</strong> tras enviar tu comprobante.</p>
+          </div>
+
+          <div class="info-box">
+            <h3>Punto de Entrega Preferido</h3>
+            <label style="font-size: 0.82rem; color: var(--text-muted);">Elige tu punto:</label>
+            <select id="preferredSpot" onchange="saveAccountPrefs()">
+              <option value="Metro Múzquiz (Línea B)">Metro Múzquiz (Línea B)</option>
+              <option value="Metro Ecatepec (Línea B)">Metro Ecatepec (Línea B)</option>
+              <option value="Metro Olímpica (Línea B)" selected>Metro Olímpica (Línea B)</option>
+              <option value="Metro Ciudad Azteca (Línea B)">Metro Ciudad Azteca (Línea B)</option>
+              <option value="Campus UNITEC Ecatepec">Campus UNITEC Ecatepec</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="info-box" style="margin-bottom: 18px;">
+          <h3>Editar Datos de Perfil</h3>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 8px;">
+            <div>
+              <label style="font-size: 0.82rem; color: var(--text-muted);">Nombre</label>
+              <input type="text" id="inputName" placeholder="Tu nombre" />
+            </div>
+            <div>
+              <label style="font-size: 0.82rem; color: var(--text-muted);">Usuario de Instagram</label>
+              <input type="text" id="inputIg" placeholder="@tu_usuario" />
+            </div>
+          </div>
+          <button class="btn-primary" style="margin-top: 14px;" onclick="saveAccountPrefs()">Guardar datos</button>
+          <span id="saveMsg" style="margin-left: 10px; font-size: 0.85rem; color: var(--success);"></span>
+        </div>
+      </div>
+    </section>
+
+    <section id="ayudaView" style="display: none; margin-top: 16px;">
+      <div class="help-list">
+        <h2 style="margin-bottom: 12px; color: var(--accent-deep);">Ayuda y Políticas de Compra</h2>
+        <div class="help-item">
+          <strong>Apartados (50% a 10 días)</strong>
+          <span>Aparta tus productos con el 50% de anticipo y liquida el restante en un plazo máximo de 10 días naturales.</span>
+        </div>
+        <div class="help-item">
+          <strong>Formas de pago</strong>
+          <span>Aceptamos transferencia, efectivo o tarjeta, siempre enviando comprobante legible para registrar tu pedido.</span>
+        </div>
+        <div class="help-item">
+          <strong>Entregas (Sin envíos nacionales)</strong>
+          <span>Entregas presenciales en Metro Línea B (Múzquiz, Ecatepec, Olímpica, Ciudad Azteca) y Campus UNITEC Ecatepec. No realizamos envíos nacionales en México.</span>
+        </div>
+        <div class="help-item">
+          <strong>Cambios, devoluciones y confirmación</strong>
+          <span>No hay cancelaciones ni devoluciones una vez confirmado el pedido/apartado. Escríbenos por DM en @makep_cosmetics para confirmar disponibilidad y punto exacto de entrega.</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="drawer-backdrop" id="cartDrawer" onclick="backdropCloseCart(event)">
+    <div class="drawer">
+      <div>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+          <h2 style="color: var(--accent-deep);">Tu Carrito</h2>
+          <button class="close-x" onclick="toggleCart(false)">✕</button>
+        </div>
+
+        <div id="cartItemsContainer"></div>
+
+        <div style="background: var(--bg-soft); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-top: 14px;">
+          <label style="font-size: 0.82rem; font-weight: 700; color: var(--accent-deep);">Modalidad de pago</label>
+          <select id="payMode" onchange="updateCartSummary()">
+            <option value="full">Pago total (100%)</option>
+            <option value="layaway">Apartado del 50% (liquida en 10 días)</option>
+          </select>
+
+          <label style="display: block; margin-top: 12px; font-size: 0.82rem; font-weight: 700; color: var(--accent-deep);">Punto de entrega</label>
+          <select id="cartDeliverySpot">
+            <option value="Metro Múzquiz (Línea B)">Metro Múzquiz (Línea B)</option>
+            <option value="Metro Ecatepec (Línea B)">Metro Ecatepec (Línea B)</option>
+            <option value="Metro Olímpica (Línea B)" selected>Metro Olímpica (Línea B)</option>
+            <option value="Metro Ciudad Azteca (Línea B)">Metro Ciudad Azteca (Línea B)</option>
+            <option value="Campus UNITEC Ecatepec">Campus UNITEC Ecatepec</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="border-top: 1px solid var(--border); padding-top: 16px; margin-top: 18px;">
+        <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 1.05rem; margin-bottom: 12px;">
+          <span id="totalLabel">Total a pagar:</span>
+          <span id="cartTotalAmount" style="color: var(--accent-deep);">$0.00</span>
+        </div>
+        <button class="btn-primary" style="width: 100%; justify-content: center;" onclick="copyOrderSummary()">
+          Copiar pedido para DM / WhatsApp
+        </button>
+        <p id="copyFeedback" style="font-size: 0.8rem; color: var(--success); text-align: center; margin-top: 8px;"></p>
+      </div>
+    </div>
+  </div>
+
+  <a
+    class="wa-float"
+    href="https://wa.me/?text=Hola%20%40makep_cosmetics%2C%20quiero%20confirmar%20disponibilidad%20y%20punto%20de%20entrega."
+    target="_blank"
+    rel="noopener noreferrer"
+    title="WhatsApp @makep_cosmetics"
+  >
+    💬
+  </a>
+
+  <footer>
+    <div class="container">
+      <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
+        <div>
+          <strong style="color: var(--accent-deep); font-family: 'Fraunces', serif; font-size: 1.1rem;">makep cosmetics</strong>
+          <p style="margin-top: 4px;">Entregas en Metro Línea B y Campus UNITEC Ecatepec • Sin envíos nacionales.</p>
+        </div>
+        <div>
+          <p><strong>Instagram:</strong> @makep_cosmetics</p>
+          <p><strong>Apartados:</strong> 50% de anticipo • Máximo 10 días</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const PRODUCTS = [
+      {
+        id: 1,
+        name: "Rubor Cremoso Soft Glam",
+        brand: "e.l.f.",
+        tag: "Viral",
+        category: "Rostro",
+        price: 145,
+        stock: 3,
+        badgeType: "virales",
+        shades: [{ name: "Pink On It", color: "#E88AA8" }, { name: "Soft Rose", color: "#D97A93" }],
+        img: "https://placehold.co/240x240/FFFFFF/245B96?text=Rubor+Soft+Glam"
+      },
+      {
+        id: 2,
+        name: "Liquid Lipstick At Play",
+        brand: "Mary Kay",
+        tag: "Destacado",
+        category: "Labios",
+        price: 120,
+        stock: 4,
+        badgeType: "novedades",
+        shades: [{ name: "Berry", color: "#8E3B5B" }, { name: "Nude", color: "#C98D7B" }],
+        img: "https://placehold.co/240x240/FFFFFF/245B96?text=Liquid+Lipstick"
+      },
+      {
+        id: 3,
+        name: "Polvo Fijador Translúcido",
+        brand: "Beauty Edit",
+        tag: "Promo",
+        category: "Rostro",
+        price: 95,
+        stock: 2,
+        badgeType: "promos",
+        shades: [{ name: "Translucent", color: "#F5EFE6" }],
+        img: "https://placehold.co/240x240/FFFFFF/245B96?text=Setting+Powder"
+      },
+      {
+        id: 4,
+        name: "Máscara de Pestañas Volumen",
+        brand: "Avon",
+        tag: "Nuevo",
+        category: "Ojos",
+        price: 85,
+        stock: 5,
+        badgeType: "novedades",
+        shades: [{ name: "Negro Intenso", color: "#1C252E" }],
+        img: "https://placehold.co/240x240/FFFFFF/245B96?text=Mascara+Ojos"
+      },
+      {
+        id: 5,
+        name: "Gel Antibacterial Pocket",
+        brand: "Care Glow",
+        tag: "Promo",
+        category: "Skincare",
+        price: 35,
+        stock: 6,
+        badgeType: "promos",
+        shades: [{ name: "Blue Mint", color: "#9CD2F2" }],
+        img: "https://placehold.co/240x240/FFFFFF/245B96?text=Gel+Pocket"
+      },
+      {
+        id: 6,
+        name: "Delineador de Cejas Precisión",
+        brand: "Brow Studio",
+        tag: "Viral",
+        category: "Cejas",
+        price: 65,
+        stock: 3,
+        badgeType: "virales",
+        shades: [{ name: "Soft Brown", color: "#6E4730" }, { name: "Dark Brown", color: "#3E271A" }],
+        img: "https://placehold.co/240x240/FFFFFF/245B96?text=Delineador+Cejas"
+      }
+    ];
+
+    let state = {
+      view: "inicio",
+      selectedCategory: null,
+      cart: [],
+      favorites: [],
+      account: {
+        name: "Clienta Glow",
+        ig: "@clienta_glow",
+        spot: "Metro Olímpica (Línea B)"
+      }
+    };
+
+    function switchView(viewName) {
+      state.view = viewName;
+      document.querySelectorAll(".nav-tab").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.view === viewName);
+      });
+
+      document.getElementById("storeView").style.display =
+        (viewName === "cuenta" || viewName === "ayuda") ? "none" : "block";
+      document.getElementById("accountView").style.display =
+        viewName === "cuenta" ? "block" : "none";
+      document.getElementById("ayudaView").style.display =
+        viewName === "ayuda" ? "block" : "none";
+
+      if (viewName === "cuenta") {
+        renderAccount();
+      } else if (viewName !== "ayuda") {
+        renderCatalog();
+      }
+    }
+
+    function filterByCategory(cat) {
+      state.selectedCategory = state.selectedCategory === cat ? null : cat;
+      document.querySelectorAll(".cat-item").forEach(el => {
+        el.classList.toggle("active", el.dataset.cat === state.selectedCategory);
+      });
+      renderCatalog();
+    }
+
+    function resetFilters() {
+      state.selectedCategory = null;
+      state.view = "todo";
+      document.getElementById("searchInput").value = "";
+      document.querySelectorAll(".cat-item").forEach(el => el.classList.remove("active"));
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const grid = document.getElementById("productsGrid");
+      const titleEl = document.getElementById("catalogTitle");
+
+      let filtered = PRODUCTS.filter(p => {
+        const matchesQuery =
+          !query ||
+          p.name.toLowerCase().includes(query) ||
+          p.brand.toLowerCase().includes(query) ||
+          p.category.toLowerCase().includes(query);
+
+        const matchesCat = !state.selectedCategory || p.category === state.selectedCategory;
+
+        let matchesView = true;
+        if (state.view === "novedades") matchesView = p.badgeType === "novedades";
+        if (state.view === "virales") matchesView = p.badgeType === "virales";
+        if (state.view === "promos") matchesView = p.badgeType === "promos";
+
+        return matchesQuery && matchesCat && matchesView;
+      });
+
+      if (state.selectedCategory) {
+        titleEl.textContent = `Categoría: ${state.selectedCategory} ✦`;
+      } else if (state.view === "todo") {
+        titleEl.textContent = "Todo el catálogo ✦";
+      } else if (state.view === "novedades") {
+        titleEl.textContent = "Novedades ✦";
+      } else if (state.view === "virales") {
+        titleEl.textContent = "Virales ✦";
+      } else if (state.view === "promos") {
+        titleEl.textContent = "En promoción ✦";
+      } else {
+        titleEl.textContent = "Destacados ✦";
+      }
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<p style="color: var(--text-muted); grid-column: 1 / -1;">No encontramos productos con ese filtro.</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const isFav = state.favorites.includes(p.id);
+        const shadesHtml = p.shades
+          .map(s => `<span class="shade-dot" title="${s.name}" style="background:${s.color}"></span>`)
+          .join("");
+
+        return `
+          <article class="product-card">
+            <div>
+              <div class="product-img-wrap">
+                <img src="${p.img}" alt="${p.name}" />
+                <button class="fav-btn ${isFav ? "active" : ""}" onclick="toggleFav(${p.id})">
+                  ${isFav ? "♥" : "♡"}
+                </button>
+                <span class="tag-pill">${p.tag}</span>
+              </div>
+              <div class="product-meta">${p.brand} • ${p.category}</div>
+              <div class="product-title">${p.name}</div>
+              <div class="shades-row">
+                ${shadesHtml}
+                <span class="shade-text">${p.shades.length} tono${p.shades.length > 1 ? "s" : ""}</span>
+              </div>
+            </div>
+            <div>
+              <div class="product-price">$${p.price.toFixed(2)} MXN</div>
+              <div class="product-stock">¡Quedan ${p.stock}!</div>
+              <button class="add-btn" onclick="addToCart(${p.id})">+ Agregar al carrito</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function toggleFav(id) {
+      if (state.favorites.includes(id)) {
+        state.favorites = state.favorites.filter(x => x !== id);
+      } else {
+        state.favorites.push(id);
+      }
+      document.getElementById("favCount").textContent = state.favorites.length;
+      renderCatalog();
+      if (state.view === "cuenta") renderAccount();
+    }
+
+    function addToCart(id) {
+      const prod = PRODUCTS.find(p => p.id === id);
+      const existing = state.cart.find(item => item.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({ id: prod.id, name: prod.name, price: prod.price, qty: 1 });
+      }
+      updateCartUI();
+      toggleCart(true);
+    }
+
+    function changeQty(id, delta) {
+      const item = state.cart.find(x => x.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        state.cart = state.cart.filter(x => x.id !== id);
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalItems = state.cart.reduce((acc, i) => acc + i.qty, 0);
+      document.getElementById("cartCount").textContent = totalItems;
+
+      const container = document.getElementById("cartItemsContainer");
+      if (state.cart.length === 0) {
+        container.innerHTML = `<p style="color: var(--text-muted); font-size: 0.9rem;">Tu carrito está vacío.</p>`;
+      } else {
+        container.innerHTML = state.cart.map(item => `
+          <div class="cart-item">
+            <div>
+              <div style="font-weight: 700; font-size: 0.9rem;">${item.name}</div>
+              <div style="font-size: 0.82rem; color: var(--text-muted);">$${(item.price * item.qty).toFixed(2)} MXN</div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <button class="btn-outline" style="padding: 4px 10px;" onclick="changeQty(${item.id}, -1)">-</button>
+              <span style="font-weight: 700; font-size: 0.88rem;">${item.qty}</span>
+              <button class="btn-outline" style="padding: 4px 10px;" onclick="changeQty(${item.id}, 1)">+</button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      updateCartSummary();
+    }
+
+    function updateCartSummary() {
+      const subtotal = state.cart.reduce((acc, i) => acc + i.price * i.qty, 0);
+      const mode = document.getElementById("payMode").value;
+      const isLayaway = mode === "layaway";
+      const amountDue = isLayaway ? subtotal * 0.5 : subtotal;
+
+      document.getElementById("totalLabel").textContent = isLayaway
+        ? "Anticipo (50%):"
+        : "Total a pagar:";
+      document.getElementById("cartTotalAmount").textContent = `$${amountDue.toFixed(2)} MXN`;
+    }
+
+    function toggleCart(open) {
+      document.getElementById("cartDrawer").classList.toggle("open", open);
+    }
+
+    function backdropCloseCart(e) {
+      if (e.target.id === "cartDrawer") toggleCart(false);
+    }
+
+    function copyOrderSummary() {
+      if (state.cart.length === 0) {
+        document.getElementById("copyFeedback").textContent = "Agrega al menos un producto primero.";
+        return;
+      }
+      const spot = document.getElementById("cartDeliverySpot").value;
+      const mode = document.getElementById("payMode").value === "layaway"
+        ? "Apartado del 50% (a 10 días)"
+        : "Pago completo";
+      const subtotal = state.cart.reduce((acc, i) => acc + i.price * i.qty, 0);
+      const finalAmount = document.getElementById("payMode").value === "layaway" ? subtotal * 0.5 : subtotal;
+
+      const itemsText = state.cart.map(i => `• ${i.qty}x ${i.name} ($${(i.price * i.qty).toFixed(2)})`).join("\n");
+      const text = `Hola @makep_cosmetics! Quiero confirmar disponibilidad de:\n${itemsText}\nModalidad: ${mode}\nMonto a cubrir ahora: $${finalAmount.toFixed(2)} MXN\nPunto de entrega: ${spot}`;
+
+      navigator.clipboard?.writeText(text);
+      document.getElementById("copyFeedback").textContent = "¡Resumen copiado! Pégalo en tu DM de @makep_cosmetics.";
+    }
+
+    function renderAccount() {
+      document.getElementById("accountNameDisplay").textContent = state.account.name;
+      document.getElementById("accountInitial").textContent = state.account.name.charAt(0).toUpperCase();
+      document.getElementById("accountHandleDisplay").textContent = `${state.account.ig} • Punto habitual: ${state.account.spot}`;
+      document.getElementById("inputName").value = state.account.name;
+      document.getElementById("inputIg").value = state.account.ig;
+      document.getElementById("preferredSpot").value = state.account.spot;
+
+      const favNames = PRODUCTS.filter(p => state.favorites.includes(p.id)).map(p => p.name);
+      document.getElementById("accountFavCount").textContent = favNames.length;
+      document.getElementById("accountFavList").textContent = favNames.length
+        ? favNames.join(", ")
+        : "Aún no guardas productos con el corazón ♡.";
+    }
+
+    function saveAccountPrefs() {
+      const nameVal = document.getElementById("inputName").value.trim();
+      const igVal = document.getElementById("inputIg").value.trim();
+      const spotVal = document.getElementById("preferredSpot").value;
+
+      if (nameVal) state.account.name = nameVal;
+      if (igVal) state.account.ig = igVal.startsWith("@") ? igVal : `@${igVal}`;
+      state.account.spot = spotVal;
+      document.getElementById("cartDeliverySpot").value = spotVal;
+
+      renderAccount();
+      document.getElementById("saveMsg").textContent = "Guardado ✓";
+      setTimeout(() => { document.getElementById("saveMsg").textContent = ""; }, 2000);
+    }
+
+    renderCatalog();
+    updateCartUI();
+  </script>
+</body>
+</html>
